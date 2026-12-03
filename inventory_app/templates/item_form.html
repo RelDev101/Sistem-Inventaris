@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit Barang' if is_edit else 'Tambah Barang' }} · Sistem Inventaris{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-12 col-lg-8">
+  <div class="mb-4"><a href="{{ url_for('inventory.items') }}" class="small text-decoration-none">← Kembali ke daftar barang</a><h1 class="h2 fw-semibold mt-3">{{ 'Edit Barang' if is_edit else 'Tambah Barang' }}</h1><p class="text-secondary mb-0">Lengkapi informasi inventaris. Semua validasi juga dilakukan di server.</p></div>
+  <div class="card"><div class="card-body p-4"><form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row g-3">
+      <div class="col-12 col-md-6"><label class="form-label" for="item_code">Kode barang</label><input class="form-control" id="item_code" name="item_code" maxlength="32" value="{{ item['item_code'] if item else '' }}" required></div>
+      <div class="col-12 col-md-6"><label class="form-label" for="name">Nama barang</label><input class="form-control" id="name" name="name" maxlength="120" value="{{ item['name'] if item else '' }}" required></div>
+      <div class="col-12 col-md-6"><label class="form-label" for="category">Kategori</label><input class="form-control" id="category" name="category" maxlength="80" value="{{ item['category'] if item else '' }}" required></div>
+      <div class="col-12 col-md-6"><label class="form-label" for="quantity">Jumlah stok</label><input class="form-control" id="quantity" name="quantity" type="number" min="0" max="1000000" step="1" value="{{ item['quantity'] if item else 0 }}" required></div>
+      <div class="col-12"><label class="form-label" for="location">Lokasi penyimpanan</label><input class="form-control" id="location" name="location" maxlength="120" value="{{ item['location'] if item else '' }}" placeholder="Contoh: Gudang A - Rak 2" required></div>
+      <div class="col-12"><label class="form-label" for="description">Deskripsi <span class="text-secondary">(opsional)</span></label><textarea class="form-control" id="description" name="description" rows="3" maxlength="500">{{ item['description'] if item else '' }}</textarea></div>
+      <div class="col-12 d-flex flex-wrap gap-2 pt-2"><button class="btn btn-primary" type="submit">{{ 'Simpan perubahan' if is_edit else 'Simpan barang' }}</button><a class="btn btn-outline-secondary" href="{{ url_for('inventory.items') }}">Batal</a></div>
+    </div>
+  </form></div></div>
+</div></div>
+{% endblock %}

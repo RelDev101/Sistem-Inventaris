@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Aktivitas · Sistem Inventaris{% endblock %}
+{% block content %}
+<div class="mb-4"><span class="eyebrow">Monitoring dasar</span><h1 class="display-6 fw-semibold mt-1 mb-1">Aktivitas</h1><p class="text-secondary mb-0">Maksimal 50 aktivitas terakhir. Password dan secret tidak dicatat.</p></div>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+  <thead><tr><th scope="col">Waktu (UTC)</th><th scope="col">Pengguna</th><th scope="col">Aktivitas</th><th scope="col">Objek</th></tr></thead>
+  <tbody>{% for event in events %}<tr><td class="small text-secondary">{{ event['created_at'] }}</td><td>{{ event['username'] or 'Anonim' }}</td><td><span class="badge text-bg-light">{{ event['event_type'] }}</span></td><td>{{ event['target_type'] or '—' }}{% if event['target_id'] %} #{{ event['target_id'] }}{% endif %}</td></tr>
+  {% else %}<tr><td colspan="4" class="text-center text-secondary py-5">Belum ada aktivitas.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

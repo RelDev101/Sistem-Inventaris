@@ -1,0 +1,27 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sistem-inventaris:local
+    container_name: sistem-inventaris
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /data/inventory.db
+      SESSION_COOKIE_SECURE: "false"
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - inventory-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  inventory-data:

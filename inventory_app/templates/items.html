@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Daftar Barang · Sistem Inventaris{% endblock %}
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4"><div>
+  <span class="eyebrow">Data inventaris</span><h1 class="display-6 fw-semibold mt-1 mb-1">Daftar Barang</h1><p class="text-secondary mb-0">Cari berdasarkan kode, nama, atau kategori.</p>
+</div>{% if g.user['role'] == 'admin' %}<a class="btn btn-primary" href="{{ url_for('inventory.item_create') }}">+ Tambah barang</a>{% endif %}</div>
+<div class="card"><div class="card-body border-bottom"><form class="row g-2" method="get" action="{{ url_for('inventory.items') }}">
+  <div class="col"><label class="visually-hidden" for="q">Cari barang</label><input id="q" class="form-control" type="search" name="q" value="{{ query }}" placeholder="Cari barang..." maxlength="80"></div>
+  <div class="col-auto"><button class="btn btn-outline-primary" type="submit">Cari</button></div>
+  {% if query %}<div class="col-auto"><a class="btn btn-outline-secondary" href="{{ url_for('inventory.items') }}">Hapus filter</a></div>{% endif %}
+</form></div><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+  <thead><tr><th scope="col">Kode</th><th scope="col">Nama barang</th><th scope="col">Kategori</th><th scope="col">Stok</th><th scope="col">Lokasi</th><th scope="col"><span class="visually-hidden">Aksi</span></th></tr></thead><tbody>
+  {% for item in items %}<tr><td><span class="code-chip">{{ item['item_code'] }}</span></td><td><a class="fw-semibold text-decoration-none" href="{{ url_for('inventory.item_detail', item_id=item['id']) }}">{{ item['name'] }}</a></td><td>{{ item['category'] }}</td><td><span class="badge {{ 'text-bg-warning' if item['quantity'] <= 5 else 'text-bg-success' }}">{{ item['quantity'] }}</span></td><td>{{ item['location'] }}</td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="{{ url_for('inventory.item_detail', item_id=item['id']) }}">Detail</a></td></tr>
+  {% else %}<tr><td colspan="6" class="text-center text-secondary py-5">{% if query %}Tidak ada barang yang cocok dengan pencarian.{% else %}Belum ada barang yang tercatat.{% endif %}</td></tr>{% endfor %}
+</tbody></table></div><div class="card-footer bg-white text-secondary small">{{ items|length }} barang ditampilkan.</div></div>
+{% endblock %}

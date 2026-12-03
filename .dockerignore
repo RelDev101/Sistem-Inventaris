@@ -1,0 +1,19 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.venv
+venv
+__pycache__
+*.py[cod]
+*.pyo
+instance
+data
+
+# Keep build context focused on runtime files.
+docs
+report
+screenshots
+README.md
+PROJECT_PLAN.md

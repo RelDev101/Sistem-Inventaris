@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Akses Ditolak · Sistem Inventaris{% endblock %}
+{% block content %}
+<div class="empty-state text-center py-5"><span class="eyebrow">403 · Forbidden</span><h1 class="display-6 fw-semibold mt-2">Akses ditolak</h1><p class="text-secondary">Akun ini tidak memiliki izin untuk melakukan tindakan tersebut.</p><a class="btn btn-primary" href="{{ url_for('inventory.dashboard') if g.user else url_for('auth.login') }}">Kembali</a></div>
+{% endblock %}

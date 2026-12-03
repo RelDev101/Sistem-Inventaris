@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ item['name'] }} · Sistem Inventaris{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-12 col-lg-9">
+  <div class="mb-4"><a href="{{ url_for('inventory.items') }}" class="small text-decoration-none">← Kembali ke daftar barang</a></div>
+  <div class="card detail-card"><div class="card-body p-4 p-lg-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-3 align-items-md-start"><div><span class="eyebrow">{{ item['item_code'] }}</span><h1 class="display-6 fw-semibold mt-1">{{ item['name'] }}</h1><span class="badge text-bg-light">{{ item['category'] }}</span></div><span class="stock-pill {{ 'stock-low' if item['quantity'] <= 5 else 'stock-ok' }}">{{ item['quantity'] }} unit</span></div>
+    <hr class="my-4">
+    <dl class="row detail-list mb-4">
+      <dt class="col-sm-4">Lokasi penyimpanan</dt><dd class="col-sm-8">{{ item['location'] }}</dd>
+      <dt class="col-sm-4">Deskripsi</dt><dd class="col-sm-8">{{ item['description'] or 'Tidak ada deskripsi.' }}</dd>
+      <dt class="col-sm-4">Diperbarui</dt><dd class="col-sm-8">{{ item['updated_at'] }} UTC</dd>
+    </dl>
+    {% if g.user['role'] == 'admin' %}
+      <div class="d-flex flex-wrap gap-2"><a class="btn btn-primary" href="{{ url_for('inventory.item_edit', item_id=item['id']) }}">Edit barang</a>
+        <form method="post" action="{{ url_for('inventory.item_delete', item_id=item['id']) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-danger" type="submit">Hapus barang</button>
+        </form>
+      </div>
+    {% else %}<p class="small text-secondary mb-0">Akun User hanya memiliki akses untuk melihat data.</p>{% endif %}
+  </div></div>
+</div></div>
+{% endblock %}
